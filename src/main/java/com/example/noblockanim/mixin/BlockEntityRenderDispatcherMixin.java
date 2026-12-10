@@ -20,8 +20,10 @@ public class BlockEntityRenderDispatcherMixin {
             E blockEntity, float partialTick, PoseStack poseStack,
             MultiBufferSource bufferSource, CallbackInfo ci
     ) {
-        ResourceLocation id = BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(blockEntity.getType());
-        if (id != null && NoBlockAnimMod.DISABLED_BLOCKS.contains(id)) {
+        ResourceLocation blockId = BuiltInRegistries.BLOCK.getKey(blockEntity.getBlockState().getBlock());
+        ResourceLocation beId = BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(blockEntity.getType());
+        if ((blockId != null && NoBlockAnimMod.DISABLED_BLOCKS.contains(blockId)) ||
+            (beId != null && NoBlockAnimMod.DISABLED_BLOCKS.contains(beId))) {
             ci.cancel();
         }
     }
