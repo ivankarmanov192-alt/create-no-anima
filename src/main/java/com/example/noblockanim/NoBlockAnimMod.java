@@ -28,12 +28,13 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-@Mod(NoBlockAnimMod.MODID)
+@Mod(value = NoBlockAnimMod.MODID, dist = Dist.CLIENT)
 public class NoBlockAnimMod {
     public static final String MODID = "noblockanim";
     private static final Path CONFIG_PATH = FMLPaths.CONFIGDIR.get().resolve("noblockanim.txt");
 
     public static final Set<ResourceLocation> DISABLED_BLOCKS = new HashSet<>();
+    public static boolean IS_RENDERING_FROZEN = false;
 
     public static final KeyMapping TOGGLE_KEY = new KeyMapping(
             "Остановить анимацию блока",
