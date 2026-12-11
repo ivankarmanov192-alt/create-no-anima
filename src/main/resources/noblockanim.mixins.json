@@ -3,7 +3,8 @@
   "package": "com.example.noblockanim.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "BlockEntityRenderDispatcherMixin"
+    "BlockEntityRenderDispatcherMixin",
+    "LevelMixin"
   ],
   "injectors": {
     "defaultRequire": 1
